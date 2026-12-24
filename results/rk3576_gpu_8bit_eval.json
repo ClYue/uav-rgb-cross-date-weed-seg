@@ -1,0 +1,45 @@
+{
+  "1v_all": {
+    "bg_iou": 91.13,
+    "crop_iou": 54.94,
+    "weed_iou": 51.78,
+    "miou": 65.95,
+    "plant_miou": 53.36
+  },
+  "4v_all": {
+    "bg_iou": 91.69,
+    "crop_iou": 56.72,
+    "weed_iou": 54.1,
+    "miou": 67.5,
+    "plant_miou": 55.41
+  },
+  "1v_d06": {
+    "bg_iou": 94.0,
+    "crop_iou": 59.5,
+    "weed_iou": 52.12,
+    "miou": 68.54,
+    "plant_miou": 55.81
+  },
+  "1v_d15": {
+    "bg_iou": 76.05,
+    "crop_iou": 48.91,
+    "weed_iou": 51.44,
+    "miou": 58.8,
+    "plant_miou": 50.17
+  },
+  "4v_d06": {
+    "bg_iou": 94.48,
+    "crop_iou": 60.9,
+    "weed_iou": 55.01,
+    "miou": 70.13,
+    "plant_miou": 57.96
+  },
+  "4v_d15": {
+    "bg_iou": 77.02,
+    "crop_iou": 51.11,
+    "weed_iou": 53.22,
+    "miou": 60.45,
+    "plant_miou": 52.17
+  },
+  "note": "PyTorch FP16 AMP on 8-bit PNG board inputs (WeedsGalore seed42 rgb_full)"
+}

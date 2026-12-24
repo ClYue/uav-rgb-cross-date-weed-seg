@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "epochs": 70,
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "note": "w23 \u5b9e\u73b0\u4e0b\u7684\u7eaf RGB \u57fa\u7ebf\uff0c\u7528\u4e8e\u4e0e CMKD/\u5149\u8c31\u5934\u540c\u6279\u6b21\u914d\u5bf9"
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "unseen": {
+        "bg_iou": 92.26,
+        "crop_iou": 42.91,
+        "weed_iou": 36.88,
+        "miou": 57.35,
+        "plant_miou": 39.9
+      },
+      "d06": {
+        "bg_iou": 95.4,
+        "crop_iou": 49.43,
+        "weed_iou": 45.14,
+        "miou": 63.32,
+        "plant_miou": 47.29
+      },
+      "d15": {
+        "bg_iou": 76.35,
+        "crop_iou": 35.42,
+        "weed_iou": 29.46,
+        "miou": 47.08,
+        "plant_miou": 32.44
+      },
+      "elapsed_sec": 243.3
+    },
+    {
+      "seed": 123,
+      "unseen": {
+        "bg_iou": 92.9,
+        "crop_iou": 41.39,
+        "weed_iou": 41.87,
+        "miou": 58.72,
+        "plant_miou": 41.63
+      },
+      "d06": {
+        "bg_iou": 95.37,
+        "crop_iou": 45.93,
+        "weed_iou": 41.98,
+        "miou": 61.09,
+        "plant_miou": 43.96
+      },
+      "d15": {
+        "bg_iou": 79.22,
+        "crop_iou": 35.77,
+        "weed_iou": 41.78,
+        "miou": 52.25,
+        "plant_miou": 38.77
+      },
+      "elapsed_sec": 250.4
+    },
+    {
+      "seed": 2026,
+      "unseen": {
+        "bg_iou": 92.37,
+        "crop_iou": 41.28,
+        "weed_iou": 36.85,
+        "miou": 56.84,
+        "plant_miou": 39.07
+      },
+      "d06": {
+        "bg_iou": 95.46,
+        "crop_iou": 44.37,
+        "weed_iou": 38.28,
+        "miou": 59.37,
+        "plant_miou": 41.32
+      },
+      "d15": {
+        "bg_iou": 76.64,
+        "crop_iou": 36.71,
+        "weed_iou": 35.66,
+        "miou": 49.67,
+        "plant_miou": 36.18
+      },
+      "elapsed_sec": 251.3
+    }
+  ],
+  "summary": {
+    "miou": {
+      "mean": 57.64,
+      "std": 0.97,
+      "vals": [
+        57.35,
+        58.72,
+        56.84
+      ]
+    }
+  }
+}

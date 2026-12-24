@@ -1,0 +1,77 @@
+{
+  "device": "Quadro RTX 4000",
+  "torch_version": "2.14.1+cu130",
+  "input_shape": [
+    1,
+    3,
+    600,
+    600
+  ],
+  "cudnn_benchmark": true,
+  "fp16_amp": true,
+  "architectures": {
+    "lraspp_mnv3": {
+      "params_M": 3.22,
+      "1view": {
+        "mean_ms": 15.72,
+        "std_ms": 0.16,
+        "median_ms": 15.7,
+        "fps_mean": 63.6
+      },
+      "4view_seq": {
+        "mean_ms": 54.91,
+        "std_ms": 4.58,
+        "median_ms": 53.77,
+        "fps_mean": 18.2
+      },
+      "4view_batched": {
+        "mean_ms": 17.04,
+        "std_ms": 2.52,
+        "median_ms": 16.72,
+        "fps_mean": 58.7
+      }
+    },
+    "deeplabv3_mnv3": {
+      "params_M": 11.02,
+      "1view": {
+        "mean_ms": 21.98,
+        "std_ms": 5.38,
+        "median_ms": 18.29,
+        "fps_mean": 45.5
+      },
+      "4view_seq": {
+        "mean_ms": 62.3,
+        "std_ms": 4.61,
+        "median_ms": 61.11,
+        "fps_mean": 16.1
+      },
+      "4view_batched": {
+        "mean_ms": 20.6,
+        "std_ms": 3.93,
+        "median_ms": 19.66,
+        "fps_mean": 48.5
+      }
+    },
+    "deeplabv3_r50": {
+      "params_M": 41.99,
+      "1view": {
+        "mean_ms": 28.37,
+        "std_ms": 1.18,
+        "median_ms": 28.2,
+        "fps_mean": 35.2
+      },
+      "4view_seq": {
+        "mean_ms": 105.11,
+        "std_ms": 1.17,
+        "median_ms": 104.9,
+        "fps_mean": 9.5
+      },
+      "4view_batched": {
+        "mean_ms": 96.23,
+        "std_ms": 0.29,
+        "median_ms": 96.18,
+        "fps_mean": 10.4
+      }
+    }
+  }
+}

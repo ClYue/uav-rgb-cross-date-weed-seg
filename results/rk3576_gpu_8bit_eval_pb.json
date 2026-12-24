@@ -1,0 +1,45 @@
+{
+  "1v_all": {
+    "bg_iou": 96.56,
+    "crop_iou": 86.48,
+    "weed_iou": 35.47,
+    "miou": 72.84,
+    "plant_miou": 60.98
+  },
+  "4v_all": {
+    "bg_iou": 96.92,
+    "crop_iou": 87.77,
+    "weed_iou": 38.19,
+    "miou": 74.29,
+    "plant_miou": 62.98
+  },
+  "1v_d26": {
+    "bg_iou": 97.8,
+    "crop_iou": 84.99,
+    "weed_iou": 25.81,
+    "miou": 69.53,
+    "plant_miou": 55.4
+  },
+  "1v_d05": {
+    "bg_iou": 95.17,
+    "crop_iou": 87.12,
+    "weed_iou": 38.76,
+    "miou": 73.68,
+    "plant_miou": 62.94
+  },
+  "4v_d26": {
+    "bg_iou": 98.08,
+    "crop_iou": 86.61,
+    "weed_iou": 28.2,
+    "miou": 70.96,
+    "plant_miou": 57.41
+  },
+  "4v_d05": {
+    "bg_iou": 95.61,
+    "crop_iou": 88.27,
+    "weed_iou": 41.35,
+    "miou": 75.08,
+    "plant_miou": 64.81
+  },
+  "note": "PyTorch FP16 AMP on 8-bit PB board-input tiles, pb_full_s42.pt"
+}

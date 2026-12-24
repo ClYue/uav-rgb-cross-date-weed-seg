@@ -1,0 +1,11 @@
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+pillow>=10.0
+scipy>=1.11
+matplotlib>=3.8
+onnx>=1.13.1
+onnxruntime>=1.16
+# Optional (for Rockchip RK3576 edge deployment):
+# rknn-toolkit2==2.3.2       (x86_64 Linux conversion host)
+# rknn-toolkit-lite2==2.3.2  (RK3576 arm64 board runtime)

@@ -1,0 +1,59 @@
+{
+  "models": {
+    "lraspp_mnv3_wg_s42_int8": {
+      "model_mb": 6.95,
+      "1v_core0": {
+        "mean_ms": 122.78,
+        "std_ms": 6.51,
+        "median_ms": 120.0,
+        "min_ms": 109.75,
+        "p95_ms": 133.4,
+        "fps_mean": 8.1,
+        "n_runs": 30
+      },
+      "1v_core01": {
+        "mean_ms": 112.39,
+        "std_ms": 5.51,
+        "median_ms": 114.84,
+        "min_ms": 98.64,
+        "p95_ms": 117.41,
+        "fps_mean": 8.9,
+        "n_runs": 30
+      },
+      "4v_seq_core0": {
+        "mean_ms": 467.97,
+        "std_ms": 26.58,
+        "median_ms": 470.43,
+        "min_ms": 421.47,
+        "p95_ms": 505.72,
+        "fps_mean": 2.1,
+        "n_runs": 30
+      },
+      "4v_dualcore": {
+        "mean_ms": 320.8,
+        "std_ms": 19.01,
+        "median_ms": 324.48,
+        "min_ms": 288.04,
+        "p95_ms": 350.24,
+        "fps_mean": 3.1,
+        "n_runs": 30
+      },
+      "peak_rss_mb": 438.6
+    }
+  },
+  "hardware": {
+    "board": "Rockchip RK3576 KICKPI K7 Board",
+    "kernel": "6.1.75",
+    "input_shape": [
+      1,
+      3,
+      600,
+      600
+    ]
+  },
+  "protocol": {
+    "warmup": 10,
+    "runs": 30,
+    "img": "~/rk3576_edge/eval/wg/images/2023-06-06_0156.png"
+  }
+}
