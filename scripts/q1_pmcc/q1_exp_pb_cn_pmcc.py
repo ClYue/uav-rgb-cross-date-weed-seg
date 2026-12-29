@@ -17,12 +17,12 @@ torch.backends.cudnn.benchmark = False
 torch.backends.cudnn.deterministic = True
 torch.use_deterministic_algorithms(True, warn_only=True)
 
-sys.path.insert(0, "/data/runs/uav_cmkd_tta_q1")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import q1_exp_layernorm_and_ptcc as q1m
 import q1_exp_pb_5seed as pb5
 import q1_exp_pmcc_ab as pmcc
 
-OUT_PATH = Path("/data/runs/uav_cmkd_tta_q1/q1_pb_cn_pmcc_5seed.json")
+OUT_PATH = Path(os.environ.get("Q1_RUN_DIR", "/data/runs/uav_cmkd_tta_q1")) / "q1_pb_cn_pmcc_5seed.json"
 SEEDS_5 = [42, 123, 2026, 7, 99]
 
 

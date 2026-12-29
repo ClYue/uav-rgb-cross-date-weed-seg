@@ -35,13 +35,14 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-sys.path.insert(0, "/data/runs/uav_cmkd_tta_q1")
+import os
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import q1_exp_layernorm_and_ptcc as q1m
 import q1_probe_tta_and_drift as probe
 import q1_exp_wg_5seed as wg5
 import q1_exp_pb_5seed as pb5
 
-OUT_DIR = Path("/data/runs/uav_cmkd_tta_q1")
+OUT_DIR = Path(os.environ.get("Q1_RUN_DIR", "/data/runs/uav_cmkd_tta_q1"))
 SEEDS_5 = [42, 123, 2026, 7, 99]
 
 
@@ -549,10 +550,10 @@ def main():
     pb_base_ckpts = [(s, pb5.CKPT_DIR / f"pb_rgb_base_s{s}.pt") for s in SEEDS_5 if (pb5.CKPT_DIR / f"pb_rgb_base_s{s}.pt").exists()]
     pb_ours_ckpts = [(s, pb5.CKPT_DIR / f"pb_rgb_full_s{s}.pt") for s in SEEDS_5 if (pb5.CKPT_DIR / f"pb_rgb_full_s{s}.pt").exists()]
     if not pb_base_ckpts:
-        p42 = Path("/data/runs/uav_cmkd_tta_phenobench_det/qualitative/pb_base_s42.pt")
+        p42 = Path(os.environ.get("Q1_LEGACY_CKPT_DIR", "/data/runs/uav_cmkd_tta_phenobench_det/qualitative")) / "pb_base_s42.pt"
         if p42.exists(): pb_base_ckpts = [(42, p42)]
     if not pb_ours_ckpts:
-        p42 = Path("/data/runs/uav_cmkd_tta_phenobench_det/qualitative/pb_full_s42.pt")
+        p42 = Path(os.environ.get("Q1_LEGACY_CKPT_DIR", "/data/runs/uav_cmkd_tta_phenobench_det/qualitative")) / "pb_full_s42.pt"
         if p42.exists(): pb_ours_ckpts = [(42, p42)]
 
     pb_res = eval_dataset_suite("phenobench", pb_base_ckpts, pb_ours_ckpts,

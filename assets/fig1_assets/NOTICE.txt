@@ -1,0 +1,4 @@
+Display crops/thumbnails derived from public open datasets for manuscript figure rendering only:
+- wg_early_rgb.png, wg_late_rgb.png, wg_late_pred.png: WeedsGalore dataset (Celikkan et al., WACV 2025, DOI 10.1109/WACV61041.2025.00467), CC BY 4.0. Crop/rescale display adaptation.
+- pb_early_rgb.png: PhenoBench dataset (Weyler et al., IEEE TPAMI 2024, DOI 10.1109/TPAMI.2024.3419548), CC BY-SA 4.0. Resize display adaptation; distributed under CC BY-SA 4.0.
+All code in this repository is MIT licensed; dataset-derived image thumbnails remain under their respective dataset licenses.

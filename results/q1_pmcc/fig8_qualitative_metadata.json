@@ -1,0 +1,198 @@
+[
+  {
+    "row": "WG Maize 6 Jun (Mid)",
+    "tile_id": "2023-06-06_0760",
+    "grid": "6x6",
+    "gt_crop_pct": 4.3,
+    "gt_weed_pct": 8.8,
+    "base_1v": {
+      "crop_iou": 32.7,
+      "weed_iou": 23.6,
+      "miou": 50.6,
+      "gt_crop_pct": 4.3,
+      "gt_weed_pct": 8.8
+    },
+    "adabn_1v": {
+      "crop_iou": 49.8,
+      "weed_iou": 50.0,
+      "miou": 64.3,
+      "gt_crop_pct": 4.3,
+      "gt_weed_pct": 8.8
+    },
+    "pmcc_4v": {
+      "crop_iou": 62.8,
+      "weed_iou": 66.8,
+      "miou": 74.7,
+      "gt_crop_pct": 4.3,
+      "gt_weed_pct": 8.8
+    },
+    "boom_pmcc": {
+      "tp": 31,
+      "fp": 1,
+      "fn": 0,
+      "tn": 4,
+      "gt_pos": 31
+    },
+    "boom_base": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 9,
+      "tn": 5,
+      "gt_pos": 31
+    },
+    "boom_adabn": {
+      "tp": 26,
+      "fp": 1,
+      "fn": 5,
+      "tn": 4,
+      "gt_pos": 31
+    }
+  },
+  {
+    "row": "WG Maize 15 Jun (Closure)",
+    "tile_id": "2023-06-15_0956",
+    "grid": "6x6",
+    "gt_crop_pct": 14.9,
+    "gt_weed_pct": 30.0,
+    "base_1v": {
+      "crop_iou": 44.2,
+      "weed_iou": 31.6,
+      "miou": 50.0,
+      "gt_crop_pct": 14.9,
+      "gt_weed_pct": 30.0
+    },
+    "adabn_1v": {
+      "crop_iou": 2.2,
+      "weed_iou": 0.4,
+      "miou": 19.3,
+      "gt_crop_pct": 14.9,
+      "gt_weed_pct": 30.0
+    },
+    "pmcc_4v": {
+      "crop_iou": 63.5,
+      "weed_iou": 65.5,
+      "miou": 70.0,
+      "gt_crop_pct": 14.9,
+      "gt_weed_pct": 30.0
+    },
+    "boom_pmcc": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "gt_pos": 36
+    },
+    "boom_base": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "gt_pos": 36
+    },
+    "boom_adabn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 35,
+      "tn": 0,
+      "gt_pos": 36
+    }
+  },
+  {
+    "row": "PB Sugar Beet 26 May (Sparse)",
+    "tile_id": "05-26_00124_P0034280",
+    "grid": "4x4",
+    "gt_crop_pct": 17.5,
+    "gt_weed_pct": 0.8,
+    "base_1v": {
+      "crop_iou": 87.5,
+      "weed_iou": 4.5,
+      "miou": 63.2,
+      "gt_crop_pct": 17.5,
+      "gt_weed_pct": 0.8
+    },
+    "adabn_1v": {
+      "crop_iou": 70.9,
+      "weed_iou": 14.8,
+      "miou": 60.3,
+      "gt_crop_pct": 17.5,
+      "gt_weed_pct": 0.8
+    },
+    "pmcc_4v": {
+      "crop_iou": 89.6,
+      "weed_iou": 66.4,
+      "miou": 84.5,
+      "gt_crop_pct": 17.5,
+      "gt_weed_pct": 0.8
+    },
+    "boom_pmcc": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "tn": 14,
+      "gt_pos": 1
+    },
+    "boom_base": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "tn": 14,
+      "gt_pos": 1
+    },
+    "boom_adabn": {
+      "tp": 1,
+      "fp": 6,
+      "fn": 0,
+      "tn": 9,
+      "gt_pos": 1
+    }
+  },
+  {
+    "row": "PB Sugar Beet 5 Jun (Closure)",
+    "tile_id": "06-05_00087_P0037822",
+    "grid": "4x4",
+    "gt_crop_pct": 30.7,
+    "gt_weed_pct": 2.0,
+    "base_1v": {
+      "crop_iou": 84.7,
+      "weed_iou": 4.5,
+      "miou": 61.2,
+      "gt_crop_pct": 30.7,
+      "gt_weed_pct": 2.0
+    },
+    "adabn_1v": {
+      "crop_iou": 2.1,
+      "weed_iou": 0.1,
+      "miou": 23.4,
+      "gt_crop_pct": 30.7,
+      "gt_weed_pct": 2.0
+    },
+    "pmcc_4v": {
+      "crop_iou": 87.9,
+      "weed_iou": 72.5,
+      "miou": 84.6,
+      "gt_crop_pct": 30.7,
+      "gt_weed_pct": 2.0
+    },
+    "boom_pmcc": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "tn": 12,
+      "gt_pos": 4
+    },
+    "boom_base": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 3,
+      "tn": 11,
+      "gt_pos": 4
+    },
+    "boom_adabn": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 4,
+      "tn": 11,
+      "gt_pos": 4
+    }
+  }
+]

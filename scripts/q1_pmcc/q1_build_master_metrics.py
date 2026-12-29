@@ -6,18 +6,34 @@ and RK3576 hardware/compiler reports, and writes:
     results/q1_master_verified.json
 Every table and figure in submission_Q1/ MUST read directly from this file so zero numbers drift.
 """
+import argparse
+import gzip
 import json
 import math
-import re
+import os
 import sys
 from pathlib import Path
+
 import numpy as np
 from scipy import stats
 
-ROOT = Path(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-RES = ROOT / "results"
-sys.path.insert(0, str(ROOT / "code"))
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(SCRIPT_DIR))
 import q1_stats_and_tables as st
+
+
+def load_json_named(res_dir: Path, name: str, fallback_root: Path):
+    """Load a JSON file from res_dir (plain or .json.gz), falling back to legacy root results dir."""
+    candidates = [res_dir / name, res_dir / (name + ".gz"), fallback_root / name, fallback_root / (name + ".gz")]
+    for c in candidates:
+        if c.exists():
+            if str(c).endswith(".gz"):
+                with gzip.open(c, "rt", encoding="utf-8") as fh:
+                    return json.load(fh)
+            return json.loads(c.read_text(encoding="utf-8"))
+    raise FileNotFoundError(f"Missing required input {name} in {res_dir} or {fallback_root}")
+
 
 SEEDS = [42, 123, 2026, 7, 99]
 
@@ -39,25 +55,28 @@ def mean_sd3(vals):
     }
 
 
-def main():
-    wg = json.loads((RES / "q1_wg_5seed.json").read_text(encoding="utf-8"))["configs"]
-    pb = json.loads((RES / "q1_pb_5seed.json").read_text(encoding="utf-8"))["configs"]
-    pm = json.loads((RES / "q1_pmcc_5seed.json").read_text(encoding="utf-8"))
-    xa = json.loads((RES / "q1_pmcc_xarch_5seed.json").read_text(encoding="utf-8"))["configs"]
-    pb_cn_pm = json.loads((RES / "q1_pb_cn_pmcc_5seed.json").read_text(encoding="utf-8"))
-    pibn_cf = json.loads((RES / "q1_pibn_confirm.json").read_text(encoding="utf-8"))
-    mixed = json.loads((RES / "mixed_split_det.json").read_text(encoding="utf-8"))
-    rknn_rep = json.loads((RES / "rknn_convert_report.json").read_text(encoding="utf-8"))
-    onnx_rep = json.loads((RES / "export_report.json").read_text(encoding="utf-8"))
-    rk_lat_wg = json.loads((RES / "rk3576_latency_wg.json").read_text(encoding="utf-8"))
-    rk_lat_re = json.loads((RES / "rk3576_latency_recheck.json").read_text(encoding="utf-8"))
-    rk_acc_wg = json.loads((RES / "rk3576_accuracy_wg.json").read_text(encoding="utf-8"))
-    rk_acc_pb_fp16 = json.loads((RES / "rk3576_accuracy_pb_fp16.json").read_text(encoding="utf-8"))
-    rk_acc_pb_int8 = json.loads((RES / "rk3576_accuracy_pb_int8.json").read_text(encoding="utf-8"))
-    rk_sust = json.loads((RES / "rk3576_sustained_5min.json").read_text(encoding="utf-8"))
+def build_master(data_dir: Path = None, out_path: Path = None, verify: bool = False):
+    res_dir = data_dir or Path(os.environ.get("Q1_DATA_DIR", str(REPO_ROOT / "results" / "q1_pmcc")))
+    fallback_res = REPO_ROOT / "results"
 
-    # Parse PI-BN log for exact pi-sweep, linearity R^2, and Oracle PI-BN
-    pibn_log = (RES / "q1_pibn_wg5_pb5_log.txt").read_text(encoding="utf-8")
+    def ld(name):
+        return load_json_named(res_dir, name, fallback_res)
+
+    wg = ld("q1_wg_5seed.json")["configs"]
+    pb = ld("q1_pb_5seed.json")["configs"]
+    pm = ld("q1_pmcc_5seed.json")
+    xa = ld("q1_pmcc_xarch_5seed.json")["configs"]
+    pb_cn_pm = ld("q1_pb_cn_pmcc_5seed.json")
+    pibn_cf = ld("q1_pibn_confirm.json")
+    mixed = ld("mixed_split_det.json")
+    rknn_rep = ld("rknn_convert_report.json")
+    onnx_rep = ld("export_report.json")
+    rk_lat_wg = ld("rk3576_latency_wg.json")
+    rk_lat_re = ld("rk3576_latency_recheck.json")
+    rk_acc_wg = ld("rk3576_accuracy_wg.json")
+    rk_acc_pb_fp16 = ld("rk3576_accuracy_pb_fp16.json")
+    rk_acc_pb_int8 = ld("rk3576_accuracy_pb_int8.json")
+    rk_sust = ld("rk3576_sustained_5min.json")
 
     master = {"seeds": SEEDS, "weedsgalore": {}, "phenobench": {}, "pibn_diagnostic": {}, "rk3576": {}}
 
@@ -302,12 +321,54 @@ def main():
         "accuracy_pb_int8": rk_acc_pb_int8,
     }
 
-    out_p = RES / "q1_master_verified.json"
-    out_p.write_text(json.dumps(master, indent=2), encoding="utf-8")
-    print(f"WROTE {out_p} ({out_p.stat().st_size/1024:.1f} KB)")
-    print("PB CN PMCC vs Base1v (mIoU):", master["phenobench"]["tests"]["cn_pmcc4v_vs_base1v_miou"])
-    print("PB CN PMCC vs Base1v (Weed):", master["phenobench"]["tests"]["cn_pmcc4v_vs_base1v_weed"])
+    # Direct on-board PM-CC seed-42 FP16/INT8 accuracy (recorded on Kickpi K7)
+    try:
+        rk_pm_wg_f = ld("rk3576_accuracy_wg_pmcc_fp16.json")
+        rk_pm_wg_i = ld("rk3576_accuracy_wg_pmcc_int8.json")
+        rk_pm_pb_f = ld("rk3576_accuracy_pb_pmcc_fp16.json")
+        rk_pm_pb_i = ld("rk3576_accuracy_pb_pmcc_int8.json")
+        if isinstance(rk_pm_wg_f, list):
+            rk_pm_wg_f = rk_pm_wg_f[0]
+        if isinstance(rk_pm_wg_i, list):
+            rk_pm_wg_i = rk_pm_wg_i[0]
+
+        def sub_d(d, keys):
+            return {k: d[k] for k in keys}
+
+        rk_keys = ("bg_iou", "crop_iou", "weed_iou", "miou", "plant_miou")
+        pm_acc = {
+            "wg_fp16": {k: rk_pm_wg_f[k] for k in ("model", "n_images")} | {kk: sub_d(rk_pm_wg_f[kk], rk_keys) for kk in ("1v", "4v", "1v_d15", "4v_d15")},
+            "wg_int8": {k: rk_pm_wg_i[k] for k in ("model", "n_images")} | {kk: sub_d(rk_pm_wg_i[kk], rk_keys) for kk in ("1v", "4v", "1v_d15", "4v_d15")},
+            "pb_fp16": {k: rk_pm_pb_f[k] for k in ("model", "n_images")} | {kk: sub_d(rk_pm_pb_f[kk], rk_keys) for kk in ("1v", "4v", "4v_d05")},
+            "pb_int8": {k: rk_pm_pb_i[k] for k in ("model", "n_images")} | {kk: sub_d(rk_pm_pb_i[kk], rk_keys) for kk in ("1v", "4v", "4v_d05")},
+        }
+        master["rk3576"]["pmcc_s42_board_accuracy"] = pm_acc
+    except FileNotFoundError:
+        pass
+
+    target = out_path or (res_dir / "q1_master_verified.json")
+    if verify:
+        ref_p = res_dir / "q1_master_verified.json"
+        ref = json.loads(ref_p.read_text(encoding="utf-8")) if ref_p.exists() else {}
+        same = (master == ref)
+        print(f"VERIFY RESULT: {'PASS (rebuilt metrics identical to archived master JSON)' if same else 'FAIL (mismatch with archived master JSON)'}")
+        if not same:
+            # find differing top sections
+            for k in master:
+                if master[k] != ref.get(k):
+                    print(f"  Differing section: {k}")
+            raise SystemExit(1)
+        return master
+
+    target.write_text(json.dumps(master, indent=2), encoding="utf-8")
+    print(f"WROTE {target} ({target.stat().st_size/1024:.1f} KB)")
+    return master
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description="Rebuild or verify the master verified metrics JSON from archived logs.")
+    ap.add_argument("--data-dir", type=Path, default=None, help="Directory containing archived JSON/gz logs (default: results/q1_pmcc)")
+    ap.add_argument("--out", type=Path, default=None, help="Output JSON path when writing (default: <data-dir>/q1_master_verified.json)")
+    ap.add_argument("--verify", action="store_true", help="Verify rebuilt metrics against archived q1_master_verified.json without writing files")
+    args = ap.parse_args()
+    build_master(args.data_dir, args.out, args.verify)

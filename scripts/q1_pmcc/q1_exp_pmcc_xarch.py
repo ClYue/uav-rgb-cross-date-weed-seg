@@ -25,7 +25,7 @@ torch.backends.cudnn.benchmark = False
 torch.backends.cudnn.deterministic = True
 torch.use_deterministic_algorithms(True, warn_only=True)
 
-sys.path.insert(0, "/data/runs/uav_cmkd_tta_q1")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import q1_exp_layernorm_and_ptcc as q1m
 import q1_exp_wg_5seed as wg5
 import q1_exp_pmcc_ab as pmcc

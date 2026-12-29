@@ -1,0 +1,83 @@
+{
+  "model": "lraspp_mnv3_pb_s42_int8",
+  "dataset": "PhenoBench unseen test (05-26 + 06-05)",
+  "n_images": 1167,
+  "core": 1,
+  "elapsed_sec": 662.3,
+  "1v": {
+    "bg_iou": 96.78,
+    "crop_iou": 86.94,
+    "weed_iou": 35.24,
+    "miou": 72.99,
+    "plant_miou": 61.09
+  },
+  "4v": {
+    "bg_iou": 97.15,
+    "crop_iou": 88.37,
+    "weed_iou": 37.99,
+    "miou": 74.5,
+    "plant_miou": 63.18
+  },
+  "1v_d26": {
+    "bg_iou": 97.96,
+    "crop_iou": 85.68,
+    "weed_iou": 25.68,
+    "miou": 69.77,
+    "plant_miou": 55.68
+  },
+  "1v_d05": {
+    "bg_iou": 95.47,
+    "crop_iou": 87.48,
+    "weed_iou": 38.31,
+    "miou": 73.75,
+    "plant_miou": 62.9
+  },
+  "4v_d26": {
+    "bg_iou": 98.23,
+    "crop_iou": 87.39,
+    "weed_iou": 27.91,
+    "miou": 71.17,
+    "plant_miou": 57.65
+  },
+  "4v_d05": {
+    "bg_iou": 95.94,
+    "crop_iou": 88.79,
+    "weed_iou": 41.03,
+    "miou": 75.25,
+    "plant_miou": 64.91
+  },
+  "confusion_1v": [
+    [
+      332730775,
+      7337245,
+      1353643
+    ],
+    [
+      1850380,
+      72644979,
+      815837
+    ],
+    [
+      522112,
+      906663,
+      1958366
+    ]
+  ],
+  "confusion_4v": [
+    [
+      333349291,
+      6864215,
+      1208157
+    ],
+    [
+      1216023,
+      73406035,
+      689138
+    ],
+    [
+      490769,
+      888903,
+      2007469
+    ]
+  ]
+}

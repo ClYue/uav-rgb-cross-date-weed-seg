@@ -3,18 +3,16 @@
 Run with ~/rknn_env/bin/python (rknn-toolkit2==2.3.2).
 """
 import json
+import os
 import time
 from pathlib import Path
 from rknn.api import RKNN
 
-ROOT = Path("/data/runs/uav_cmkd_tta_q1/rk3576_pmcc")
+ROOT = Path(os.environ.get("RKNN_WORK_DIR", str(Path(os.environ.get("Q1_RUN_DIR", "/data/runs/uav_cmkd_tta_q1")) / "rk3576_pmcc")))
 ONNX_DIR = ROOT / "onnx"
 OUT_DIR = ROOT / "rknn"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
-CALIB = {
-    "wg": "/data/runs/uav_cmkd_tta_rk3576/calib/calib_wg.txt",
-    "pb": "/data/runs/uav_cmkd_tta_rk3576/calib/calib_pb.txt",
-}
+CALIB_DIR = Path(os.environ.get("RKNN_CALIB_DIR", "/data/runs/uav_cmkd_tta_rk3576/calib"))
+CALIB = {"wg": str(CALIB_DIR / "calib_wg.txt"), "pb": str(CALIB_DIR / "calib_pb.txt")}
 SPECS = [
     ("lraspp_wg_pmcc_s42", "wg", ["fp16", "int8"]),
     ("lraspp_pb_pmcc_s42", "pb", ["fp16", "int8"]),
@@ -49,7 +47,12 @@ def convert_one(tag, calib_key, quant):
         rknn.release()
 
 
+def _ensure_runtime_dirs():
+    for _d in (OUT_DIR,):
+        _d.mkdir(parents=True, exist_ok=True)
+
 def main():
+    _ensure_runtime_dirs()
     rep = []
     for tag, ck, qs in SPECS:
         for q in qs:

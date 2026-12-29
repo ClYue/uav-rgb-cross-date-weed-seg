@@ -41,14 +41,13 @@ torch.backends.cudnn.benchmark = False
 torch.backends.cudnn.deterministic = True
 torch.use_deterministic_algorithms(True, warn_only=True)
 
-sys.path.insert(0, "/data/runs/uav_cmkd_tta_q1")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import q1_exp_layernorm_and_ptcc as q1m
 import q1_probe_tta_and_drift as probe
 
-WG_ROOT = Path("/data/datasets/uav_cmkd_tta/weedsgalore-dataset")
-OUT_DIR = Path("/data/runs/uav_cmkd_tta_q1")
+WG_ROOT = Path(os.environ.get("WG_ROOT", "/data/datasets/uav_cmkd_tta/weedsgalore-dataset"))
+OUT_DIR = Path(os.environ.get("Q1_RUN_DIR", "/data/runs/uav_cmkd_tta_q1"))
 CKPT_DIR = OUT_DIR / "ckpts_wg_5seed"
-CKPT_DIR.mkdir(parents=True, exist_ok=True)
 SEEDS_5 = [42, 123, 2026, 7, 99]
 
 
@@ -338,7 +337,12 @@ def summarize_metric(runs, key):
     return out
 
 
+def _ensure_runtime_dirs():
+    for _d in (CKPT_DIR,):
+        _d.mkdir(parents=True, exist_ok=True)
+
 def main():
+    _ensure_runtime_dirs()
     ap = argparse.ArgumentParser()
     ap.add_argument("--group", choices=["lraspp", "deeplab", "swin", "convnext", "all"], default="lraspp")
     ap.add_argument("--seeds", type=int, nargs="+", default=SEEDS_5)

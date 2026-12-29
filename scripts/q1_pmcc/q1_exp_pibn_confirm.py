@@ -21,13 +21,14 @@ from pathlib import Path
 import torch
 from torch.utils.data import DataLoader
 
-sys.path.insert(0, "/data/runs/uav_cmkd_tta_q1")
+import os
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import q1_exp_layernorm_and_ptcc as q1m
 import q1_exp_wg_5seed as wg5
 import q1_exp_pb_5seed as pb5
 import q1_exp_pibn as pibn
 
-OUT = Path("/data/runs/uav_cmkd_tta_q1/q1_pibn_confirm.json")
+OUT = Path(os.environ.get("Q1_RUN_DIR", "/data/runs/uav_cmkd_tta_q1")) / "q1_pibn_confirm.json"
 SEEDS = [42, 123, 2026, 7, 99]
 ALPHA = 0.5
 MASK = "exg"

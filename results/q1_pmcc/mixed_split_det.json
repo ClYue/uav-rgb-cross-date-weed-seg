@@ -1,0 +1,186 @@
+{
+  "_meta": {
+    "protocol": "70ep CE+Dice AdamW lr=1e-3, 3 seeds, LRASPP-MNv3",
+    "split": "official mixed-date",
+    "smoke": false,
+    "epochs": 70,
+    "lr": 0.001
+  },
+  "splits": {
+    "train": 104,
+    "val": 26,
+    "test": 26
+  },
+  "configs": {
+    "ms_5ch": {
+      "in_bands": 5,
+      "runs": [
+        {
+          "seed": 42,
+          "official_test": {
+            "bg_iou": 97.02,
+            "crop_iou": 64.44,
+            "weed_iou": 66.83,
+            "miou": 76.1,
+            "plant_miou": 65.64
+          },
+          "best_val_miou": 72.89
+        },
+        {
+          "seed": 123,
+          "official_test": {
+            "bg_iou": 97.01,
+            "crop_iou": 64.67,
+            "weed_iou": 66.82,
+            "miou": 76.16,
+            "plant_miou": 65.74
+          },
+          "best_val_miou": 73.38
+        },
+        {
+          "seed": 2026,
+          "official_test": {
+            "bg_iou": 97.09,
+            "crop_iou": 64.58,
+            "weed_iou": 67.29,
+            "miou": 76.32,
+            "plant_miou": 65.94
+          },
+          "best_val_miou": 73.61
+        }
+      ],
+      "summary": {
+        "miou": {
+          "mean": 76.19,
+          "std": 0.11,
+          "vals": [
+            76.1,
+            76.16,
+            76.32
+          ]
+        },
+        "crop_iou": {
+          "mean": 64.56,
+          "std": 0.12,
+          "vals": [
+            64.44,
+            64.67,
+            64.58
+          ]
+        },
+        "weed_iou": {
+          "mean": 66.98,
+          "std": 0.27,
+          "vals": [
+            66.83,
+            66.82,
+            67.29
+          ]
+        },
+        "plant_miou": {
+          "mean": 65.77,
+          "std": 0.15,
+          "vals": [
+            65.64,
+            65.74,
+            65.94
+          ]
+        },
+        "bg_iou": {
+          "mean": 97.04,
+          "std": 0.04,
+          "vals": [
+            97.02,
+            97.01,
+            97.09
+          ]
+        }
+      }
+    },
+    "rgb_3ch": {
+      "in_bands": 3,
+      "runs": [
+        {
+          "seed": 42,
+          "official_test": {
+            "bg_iou": 96.89,
+            "crop_iou": 63.55,
+            "weed_iou": 65.41,
+            "miou": 75.28,
+            "plant_miou": 64.48
+          },
+          "best_val_miou": 72.87
+        },
+        {
+          "seed": 123,
+          "official_test": {
+            "bg_iou": 96.79,
+            "crop_iou": 61.97,
+            "weed_iou": 64.87,
+            "miou": 74.54,
+            "plant_miou": 63.42
+          },
+          "best_val_miou": 71.97
+        },
+        {
+          "seed": 2026,
+          "official_test": {
+            "bg_iou": 96.87,
+            "crop_iou": 63.18,
+            "weed_iou": 65.04,
+            "miou": 75.03,
+            "plant_miou": 64.11
+          },
+          "best_val_miou": 72.73
+        }
+      ],
+      "summary": {
+        "miou": {
+          "mean": 74.95,
+          "std": 0.38,
+          "vals": [
+            75.28,
+            74.54,
+            75.03
+          ]
+        },
+        "crop_iou": {
+          "mean": 62.9,
+          "std": 0.83,
+          "vals": [
+            63.55,
+            61.97,
+            63.18
+          ]
+        },
+        "weed_iou": {
+          "mean": 65.11,
+          "std": 0.28,
+          "vals": [
+            65.41,
+            64.87,
+            65.04
+          ]
+        },
+        "plant_miou": {
+          "mean": 64.0,
+          "std": 0.54,
+          "vals": [
+            64.48,
+            63.42,
+            64.11
+          ]
+        },
+        "bg_iou": {
+          "mean": 96.85,
+          "std": 0.05,
+          "vals": [
+            96.89,
+            96.79,
+            96.87
+          ]
+        }
+      }
+    }
+  }
+}

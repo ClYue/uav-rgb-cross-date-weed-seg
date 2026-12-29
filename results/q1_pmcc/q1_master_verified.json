@@ -8026,6 +8026,122 @@
           2007469
         ]
       ]
+    },
+    "pmcc_s42_board_accuracy": {
+      "wg_fp16": {
+        "model": "lraspp_wg_pmcc_s42_fp16",
+        "n_images": 60,
+        "1v": {
+          "bg_iou": 91.23,
+          "crop_iou": 54.83,
+          "weed_iou": 52.56,
+          "miou": 66.21,
+          "plant_miou": 53.69
+        },
+        "4v": {
+          "bg_iou": 91.79,
+          "crop_iou": 56.92,
+          "weed_iou": 55.03,
+          "miou": 67.91,
+          "plant_miou": 55.97
+        },
+        "1v_d15": {
+          "bg_iou": 76.56,
+          "crop_iou": 49.91,
+          "weed_iou": 53.58,
+          "miou": 60.02,
+          "plant_miou": 51.74
+        },
+        "4v_d15": {
+          "bg_iou": 77.61,
+          "crop_iou": 52.43,
+          "weed_iou": 55.5,
+          "miou": 61.85,
+          "plant_miou": 53.97
+        }
+      },
+      "wg_int8": {
+        "model": "lraspp_wg_pmcc_s42_int8",
+        "n_images": 60,
+        "1v": {
+          "bg_iou": 91.45,
+          "crop_iou": 55.11,
+          "weed_iou": 52.58,
+          "miou": 66.38,
+          "plant_miou": 53.84
+        },
+        "4v": {
+          "bg_iou": 92.01,
+          "crop_iou": 57.32,
+          "weed_iou": 55.41,
+          "miou": 68.25,
+          "plant_miou": 56.37
+        },
+        "1v_d15": {
+          "bg_iou": 76.64,
+          "crop_iou": 50.04,
+          "weed_iou": 53.09,
+          "miou": 59.92,
+          "plant_miou": 51.56
+        },
+        "4v_d15": {
+          "bg_iou": 77.92,
+          "crop_iou": 52.87,
+          "weed_iou": 55.79,
+          "miou": 62.19,
+          "plant_miou": 54.33
+        }
+      },
+      "pb_fp16": {
+        "model": "lraspp_pb_pmcc_s42_fp16",
+        "n_images": 1167,
+        "1v": {
+          "bg_iou": 96.6,
+          "crop_iou": 86.88,
+          "weed_iou": 36.02,
+          "miou": 73.17,
+          "plant_miou": 61.45
+        },
+        "4v": {
+          "bg_iou": 96.98,
+          "crop_iou": 88.23,
+          "weed_iou": 39.14,
+          "miou": 74.79,
+          "plant_miou": 63.69
+        },
+        "4v_d05": {
+          "bg_iou": 95.74,
+          "crop_iou": 88.75,
+          "weed_iou": 41.29,
+          "miou": 75.26,
+          "plant_miou": 65.02
+        }
+      },
+      "pb_int8": {
+        "model": "lraspp_pb_pmcc_s42_int8",
+        "n_images": 1167,
+        "1v": {
+          "bg_iou": 96.8,
+          "crop_iou": 87.24,
+          "weed_iou": 35.96,
+          "miou": 73.33,
+          "plant_miou": 61.6
+        },
+        "4v": {
+          "bg_iou": 97.18,
+          "crop_iou": 88.71,
+          "weed_iou": 39.19,
+          "miou": 75.03,
+          "plant_miou": 63.95
+        },
+        "4v_d05": {
+          "bg_iou": 96.04,
+          "crop_iou": 89.21,
+          "weed_iou": 41.25,
+          "miou": 75.5,
+          "plant_miou": 65.23
+        }
+      }
     }
   },
   "mixed_split_ref": {

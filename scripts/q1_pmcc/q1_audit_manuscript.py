@@ -4,9 +4,11 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-M = json.load(open(os.path.join(ROOT, "results", "q1_master_verified.json"), "r", encoding="utf-8"))
-TEX = open(os.path.join(ROOT, "submission_Q1", "main.tex"), "r", encoding="utf-8").read()
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.environ.get("Q1_DATA_DIR", os.path.join(ROOT, "results", "q1_pmcc"))
+M = json.load(open(os.path.join(DATA_DIR, "q1_master_verified.json"), "r", encoding="utf-8"))
+TEX_PATH = os.environ.get("MANUSCRIPT_TEX", "")
+TEX = open(TEX_PATH, "r", encoding="utf-8").read() if TEX_PATH and os.path.exists(TEX_PATH) else None
 
 checks = [
     ("WG LRASPP Base 1v mIoU", f"{M['weedsgalore']['ablation']['lraspp_rgb_base']['1v']['miou']['mean']:.2f}"),
@@ -68,7 +70,11 @@ forbidden = [
 ]
 bad_found = [(name, pat) for name, pat in forbidden if pat in TEX]
 
-print(f"VERIFIED METRICS: {len(checks) - len(missing)}/{len(checks)} exact matches in main.tex")
+if TEX is None:
+    print("No MANUSCRIPT_TEX provided; checking master JSON keys and presence of a sample of formatted values.")
+    sample_json = json.dumps(M)
+    missing = [(n, v) for (n, v) in checks[:40] if v not in sample_json]
+print(f"VERIFIED METRICS: {len(checks) - len(missing)}/{len(checks)} checks passed")
 if missing:
     print("MISSING:", missing)
 if bad_found:

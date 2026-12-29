@@ -35,15 +35,14 @@ torch.backends.cudnn.benchmark = False
 torch.backends.cudnn.deterministic = True
 torch.use_deterministic_algorithms(True, warn_only=True)
 
-sys.path.insert(0, "/data/runs/uav_cmkd_tta_q1")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import q1_exp_layernorm_and_ptcc as q1m
 import q1_probe_tta_and_drift as probe
 import q1_exp_wg_5seed as wg5
 import q1_exp_pb_5seed as pb5
 
-OUT_DIR = Path("/data/runs/uav_cmkd_tta_q1")
+OUT_DIR = Path(os.environ.get("Q1_RUN_DIR", "/data/runs/uav_cmkd_tta_q1"))
 CKPT_DIR = OUT_DIR / "ckpts_pmcc_5seed"
-CKPT_DIR.mkdir(parents=True, exist_ok=True)
 SEEDS_5 = [42, 123, 2026, 7, 99]
 
 
@@ -165,7 +164,12 @@ def summarize(runs, key):
     return out
 
 
+def _ensure_runtime_dirs():
+    for _d in (CKPT_DIR,):
+        _d.mkdir(parents=True, exist_ok=True)
+
 def main():
+    _ensure_runtime_dirs()
     t0 = time.time()
     device = "cuda"
     out_path = OUT_DIR / "q1_pmcc_5seed.json"
