@@ -1,0 +1,51 @@
+[
+  {
+    "tag": "lraspp_wg_pmcc_s42",
+    "quant": "fp16",
+    "status": "ok",
+    "size_mb": 10.1,
+    "elapsed_sec": 6.2
+  },
+  {
+    "tag": "lraspp_wg_pmcc_s42",
+    "quant": "int8",
+    "status": "ok",
+    "size_mb": 6.94,
+    "elapsed_sec": 98.1
+  },
+  {
+    "tag": "lraspp_pb_pmcc_s42",
+    "quant": "fp16",
+    "status": "ok",
+    "size_mb": 10.1,
+    "elapsed_sec": 5.6
+  },
+  {
+    "tag": "lraspp_pb_pmcc_s42",
+    "quant": "int8",
+    "status": "ok",
+    "size_mb": 6.94,
+    "elapsed_sec": 126.3
+  },
+  {
+    "tag": "convnext_tiny_fpn_ref",
+    "quant": "fp16",
+    "status": "ok",
+    "size_mb": 61.48,
+    "elapsed_sec": 22.0
+  },
+  {
+    "tag": "convnext_tiny_fpn_ref",
+    "quant": "int8",
+    "status": "ok",
+    "size_mb": 33.26,
+    "elapsed_sec": 363.4
+  },
+  {
+    "tag": "swin_t_fpn_ref",
+    "quant": "fp16",
+    "status": "ok",
+    "size_mb": 423.46,
+    "elapsed_sec": 115.0
+  }
+]
