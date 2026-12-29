@@ -13,14 +13,15 @@ Outputs under /data/runs/uav_cmkd_tta_rk3576/eval:
   meta.json / wg_test.txt / pb_test.txt
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-WG_ROOT = Path("/data/datasets/uav_cmkd_tta/weedsgalore-dataset")
-PB_ROOT = Path("/data/datasets/uav_cmkd_tta/phenobench")
-OUT = Path("/data/runs/uav_cmkd_tta_rk3576/eval")
+WG_ROOT = Path(os.environ.get("WG_ROOT", "/data/datasets/uav_cmkd_tta/weedsgalore-dataset"))
+PB_ROOT = Path(os.environ.get("PB_ROOT", "/data/datasets/uav_cmkd_tta/phenobench"))
+OUT = Path(os.environ.get("RKNN_EVAL_DIR", "/data/runs/uav_cmkd_tta_rk3576/eval"))
 
 
 def build_wg():

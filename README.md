@@ -10,14 +10,14 @@ Official deterministic five-seed code, mechanistic diagnostics, unified publicat
 
 ## Overview
 
-This repository archives the unified **five-seed** (`42, 123, 2026, 7, 99`) experimental suite: 17 BN-family test-time adaptation (TTA) configurations plus LayerNorm entropy adaptation across BatchNorm (BN) and BatchNorm-free LayerNorm/GroupNorm backbones, per-tile two-component BN mixture linearity ($R^2(l)$) and Wasserstein-2 ($W_2$) drift diagnostics, single-variable $\pi$-sweep and pre-registered `PI-BN` tests, **Prior-Matched Canopy Compositing (`PM-CC`) + Frozen-BN Geo-TTA**, nominal 0.25 m boom prescription-map evaluation, and Rockchip RK3576 6-TOPS edge NPU compilation, latency/thermal benchmarking, and **direct on-board PM-CC FP16/INT8 accuracy scoring**.
+This repository archives the unified **five-seed** (`42, 123, 2026, 7, 99`) experimental suite: 20 BN-family test-time adaptation (TTA) configurations (including streaming momentum-smoothed EMA AdaBN at $\beta \in \{0.90, 0.99\}$ and two-pass Global Pooled AdaBN) plus LayerNorm entropy adaptation across BatchNorm (BN) and BatchNorm-free LayerNorm/GroupNorm backbones, per-tile two-component BN mixture linearity ($R^2(l)$) and Wasserstein-2 ($W_2$) drift diagnostics, single-variable $\pi$-sweep and pre-registered `PI-BN` tests, **Prior-Matched Canopy Compositing (`PM-CC`) + Frozen-BN Geo-TTA**, nominal 0.25 m boom prescription-map evaluation, qualitative unseen-date segmentation overlays, and Rockchip RK3576 6-TOPS edge NPU compilation, latency/thermal benchmarking, and **direct on-board PM-CC FP16/INT8 accuracy scoring**.
 
 ### Key Unified Five-Seed Findings (`n = 5`, `df = 4`)
 
 | Experiment / Benchmark | Metric | Result | Source Log |
 |---|---|---|---|
 | WeedsGalore (maize, 2023) — Pooled vs. strict cross-date MS–RGB gap | mIoU gap | +1.24 pooled (3-seed ref.) → **+9.59 cross-date (7.7×)** | `results/q1_pmcc/q1_master_verified.json` |
-| Dual TTA collapse — Mode 1 (BN prior shift, AdaBN / Shallow-16 BN) | Unseen mIoU Δ | **−8.74** (WG) / **−24.42** to **−33.90** (PB) | `results/q1_pmcc/q1_master_verified.json` |
+| Dual TTA collapse — Mode 1 (BN prior shift: Stateless / EMA / Global AdaBN) | Unseen mIoU Δ | **−5.03 to −8.74** (WG; Global −8.54, *p* = 0.0010) / **−19.89 to −26.22** (PB; EMA $\beta$=0.99 −26.22, *p* = 4.4e−5; Shallow-16 −33.90) | `q1_master_verified.json`, `q1_ema_adabn_5seed.json` |
 | Dual TTA collapse — Mode 2 (Entropy minority collapse, ConvNeXt Tent-LN) | PB Weed IoU Δ | **−12.16** (`46.44% → 34.28%`, *p* = 0.0042) | `results/q1_pmcc/q1_master_verified.json` |
 | Shallow BN $W_2$ drift reduction via `PM-CC` at closure (vs. Base) | Shallow $W_2$ Δ | **−65.9%** (WG Jun 15) / **−50.1%** (PB Jun 5; 11.8× tighter SD vs. Naive Full) | `results/q1_pmcc/q1_master_verified.json` |
 | WeedsGalore — LRASPP-MNv3 (3.22 M) Base → `PM-CC + Geo-TTA` | Unseen mIoU / Weed | **67.14 ± 0.87%** (4v vs Base 1v +13.24, *p* = 0.00022; 1v vs 1v +11.79, *p* = 0.00046) / **52.60%** | `results/q1_pmcc/q1_master_verified.json` |
@@ -38,6 +38,7 @@ This repository archives the unified **five-seed** (`42, 123, 2026, 7, 99`) expe
 │   ├── q1_pmcc/                        # Unified 5-seed Q1 suite (main manuscript)
 │   │   ├── q1_exp_layernorm_and_ptcc.py # Core model builders, soft Dice loss, photometric block, metrics, Tent-LN
 │   │   ├── q1_probe_tta_and_drift.py    # 17 BN-family TTA evaluators + Tent-LN and 47-layer BN W2 drift hooks
+│   │   ├── q1_exp_ema_adabn.py          # 5-seed streaming EMA AdaBN (beta=0.90, 0.99) & Global Pooled AdaBN controls
 │   │   ├── q1_stats_and_tables.py       # Exact paired t-tests (Student-t), Cohen's dz, per-tile bootstrap & Wilcoxon
 │   │   ├── q1_exp_wg_5seed.py           # WeedsGalore multi-backbone × 5-seed benchmark & TTA/drift/prescription eval
 │   │   ├── q1_exp_pb_5seed.py           # PhenoBench LRASPP/ConvNeXt 5-seed benchmark, TTA & prescription maps
@@ -68,7 +69,7 @@ This repository archives the unified **five-seed** (`42, 123, 2026, 7, 99`) expe
 
 - Python 3.10+; install Python dependencies with `pip install -r requirements.txt`.
 - Only **numpy, scipy, pillow, matplotlib** are needed for CPU verification of logged metrics (`--verify`) and figure regeneration; **PyTorch/torchvision** is needed only for GPU training/inference; **onnx / onnxruntime** for ONNX verification; **rknn-toolkit2==2.3.2** on an x86_64 Linux host for RKNN compilation (and `rknn-toolkit-lite2==2.3.2` on the RK3576 board).
-- Training scripts enable deterministic execution (`cudnn.deterministic = True`, `cudnn.benchmark = False`, `torch.use_deterministic_algorithms(True, warn_only=True)`, and `CUBLAS_WORKSPACE_CONFIG=:4096:8`). Record the exact PyTorch/CUDA version and GPU model of your run host via `python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"` when retraining.
+- Training scripts enable deterministic execution (`cudnn.deterministic = True`, `cudnn.benchmark = False`, `torch.use_deterministic_algorithms(True, warn_only=True)`, and `CUBLAS_WORKSPACE_CONFIG=:4096:8`). All primary GPU runs reported in the manuscript were executed with **PyTorch `2.14.1+cu130`**, **torchvision `0.29.2+cu132`**, **CUDA `13.0`**, on an **NVIDIA Quadro RTX 4000 (8 GB)** GPU.
 
 ## Public Datasets and Path Configuration
 
@@ -86,6 +87,7 @@ Scripts use the original server paths as defaults, overridable by environment va
 | `Q1_RUN_DIR` | Working directory for run JSON outputs and saved checkpoints | `/data/runs/uav_cmkd_tta_q1` |
 | `Q1_DATA_DIR` | Input directory of archived JSON/gz result logs | `<repo>/results/q1_pmcc` |
 | `FIG_OUT_DIR` | Output directory for regenerated PDF/PNG figures | `<repo>/figures` |
+| `RKNN_EVAL_DIR` | Directory of 8-bit 600×600 unseen test PNGs/labels generated by `make_rk3576_eval.py` (used by board benchmarks and qualitative figure renderer) | `/data/runs/uav_cmkd_tta_rk3576/eval` |
 | `ONNX_OUT_DIR` / `RKNN_WORK_DIR` / `RKNN_CALIB_DIR` | ONNX export, RKNN build, and early-date calibration list directories | Under `Q1_RUN_DIR/rk3576_pmcc` and server calibration path |
 
 Small display thumbnails in `assets/fig1_assets/` are adapted crops of the public datasets and remain under their respective dataset licenses (WeedsGalore CC BY 4.0; PhenoBench CC BY-SA 4.0; see `assets/fig1_assets/NOTICE.txt`). All source code is MIT licensed.
@@ -112,7 +114,12 @@ python scripts/q1_pmcc/q1_make_figures.py
 python scripts/q1_pmcc/q1_audit_manuscript.py
 ```
 
-In isolated verification, regenerated metrics were field-for-field identical to the archived master JSON and the nine regenerated PNGs matched the manuscript's PNG exports with pixel mean absolute difference 0.0.
+In isolated verification, regenerated metrics were field-for-field identical to the archived master JSON and the eight log-based quantitative figures plus Graphical Abstract (nine PNGs in total) matched the manuscript's PNG exports with pixel mean absolute difference 0.0. To regenerate the checkpoint-based qualitative segmentation figure (`fig8_qualitative_maps.pdf/.png`) on a GPU host with saved seed-42 checkpoints under `Q1_RUN_DIR` (`ckpts_wg_5seed`, `ckpts_pb_5seed`, `ckpts_pmcc_5seed`):
+
+```bash
+python scripts/edge_rk3576/make_rk3576_eval.py             # materialise 8-bit unseen eval tiles under RKNN_EVAL_DIR
+python scripts/q1_pmcc/q1_make_fig8_qualitative_maps.py    # render qualitative 4x5 segmentation + 0.25 m boom-grid figure
+```
 
 ---
 

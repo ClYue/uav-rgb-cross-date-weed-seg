@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Render Fig. 9 (fig8_qualitative_maps.pdf/.png): 4-row x 5-column qualitative comparison
-of strictly unseen UAV tiles across all 4 held-out flight dates (WG Jun 6, WG Jun 15,
-PB May 26, PB Jun 5) using saved seed-42 LRASPP-MobileNetV3 checkpoints.
+"""Render the qualitative segmentation and 0.25 m boom-grid figure (fig8_qualitative_maps.pdf/.png):
+4-row x 5-column comparison of strictly unseen UAV tiles across all 4 held-out flight dates
+(WG Jun 6, WG Jun 15, PB May 26, PB Jun 5) using saved seed-42 LRASPP-MobileNetV3 checkpoints.
 
 Columns:
   1. Unseen RGB Input
